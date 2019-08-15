@@ -1,2 +1,2 @@
-# odr-discovery-service
+# index-service
 
