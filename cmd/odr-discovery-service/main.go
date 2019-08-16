@@ -6,15 +6,15 @@ import (
 	"bitbucket.org/project-alkemi/odr-discovery-service/internal/app/odr-discovery-service/util"
 	"bitbucket.org/project-alkemi/odr-discovery-service/internal/app/odr-discovery-service/views"
 	"encoding/gob"
-	"github.com/sirupsen/logrus"
 	"github.com/getsentry/raven-go"
 	"github.com/gorilla/sessions"
 	"github.com/jinzhu/gorm"
 	_ "github.com/jinzhu/gorm/dialects/sqlite"
-	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo-contrib/session"
+	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 	uuid "github.com/satori/go.uuid"
+	"github.com/sirupsen/logrus"
 	"html/template"
 	"os"
 	"strconv"
@@ -29,6 +29,7 @@ func connectToDatabase(config *util.Configuration) (*gorm.DB, error) {
 	}
 
 	database.AutoMigrate(&models.UserModel{})
+	database.AutoMigrate(&models.ServiceModel{})
 
 	// Check to see if the default user exit
 	util.CheckForDefaultUser(database, config)
@@ -118,6 +119,10 @@ func main() {
 
 		e.GET("/action/logout", api.LogoutAction)
 		e.POST("/action/login", api.LoginAction)
+
+		e.POST("/action/register_service", api.RegisterServiceAction)
+		e.POST("/action/unregister_service", api.UnRegisterServiceAction)
+		e.POST("/action/retrieve_services", api.RetrieveAllServicesAction)
 
 		e.Logger.Fatal(e.Start(config.ListenIp + ":" + strconv.Itoa(config.ListenPort)))
 
