@@ -1,4 +1,4 @@
-module bitbucket.org/project-alkemi/odr-discovery-service
+module bitbucket.org/project-alkemi/dr-discovery-service
 
 go 1.12
 

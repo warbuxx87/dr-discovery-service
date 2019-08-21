@@ -1,9 +1,9 @@
 package api
 
 import (
-	"bitbucket.org/project-alkemi/odr-discovery-service/internal/app/odr-discovery-service/forms"
-	"bitbucket.org/project-alkemi/odr-discovery-service/internal/app/odr-discovery-service/responses"
-	"bitbucket.org/project-alkemi/odr-discovery-service/internal/app/odr-discovery-service/util"
+	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/forms"
+	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/responses"
+	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/util"
 	"crypto/sha256"
 	"fmt"
 	"github.com/getsentry/raven-go"

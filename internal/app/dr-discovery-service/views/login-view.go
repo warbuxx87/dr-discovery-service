@@ -1,7 +1,7 @@
 package views
 
 import (
-	"bitbucket.org/project-alkemi/odr-discovery-service/internal/app/odr-discovery-service/util"
+	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/util"
 	"github.com/labstack/echo-contrib/session"
 	"github.com/labstack/echo/v4"
 	"net/http"

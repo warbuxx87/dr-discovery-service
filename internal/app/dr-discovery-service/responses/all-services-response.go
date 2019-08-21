@@ -1,6 +1,6 @@
 package responses
 
-import "bitbucket.org/project-alkemi/odr-discovery-service/internal/app/odr-discovery-service/models"
+import "bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/models"
 
 type AllServicesResponse struct {
 	Success      bool                  `json:"success" form:"success" query:"success"`

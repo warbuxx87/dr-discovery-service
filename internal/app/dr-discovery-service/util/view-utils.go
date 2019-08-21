@@ -1,7 +1,7 @@
 package util
 
 import (
-	"bitbucket.org/project-alkemi/odr-discovery-service/internal/app/odr-discovery-service/models"
+	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/models"
 	"github.com/jinzhu/gorm"
 	"github.com/labstack/echo-contrib/session"
 	"github.com/labstack/echo/v4"
