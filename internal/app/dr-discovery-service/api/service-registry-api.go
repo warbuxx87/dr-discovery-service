@@ -55,32 +55,38 @@ func UnRegisterServiceAction(c echo.Context) error {
 
 	cc := c.(*util.EndpointContext)
 
-	serviceModelSubmitted := new(models.ServiceModel)
+	serviceUnRegisterForm := new(forms.ServiceUnRegisterForm)
 
-	jsonBindError := cc.Context.Bind(serviceModelSubmitted)
+	jsonBindError := cc.Context.Bind(serviceUnRegisterForm)
 
 	if jsonBindError != nil {
 		raven.CaptureError(jsonBindError, nil)
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrIncorrectParametersPassed, Success: false})
 	}
 
-	var serviceModel models.ServiceModel
+	if serviceUnRegisterForm.RegisterKey == cc.AppContext.Config.RegisterKey {
 
-	findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceModelSubmitted.UUID).Error
+		var serviceModel models.ServiceModel
 
-	if findError != nil {
-		raven.CaptureError(findError, nil)
-		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceNotFoundError, Success: false})
+		findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceUnRegisterForm.ServiceUUID).Error
+
+		if findError != nil {
+			raven.CaptureError(findError, nil)
+			return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceNotFoundError, Success: false})
+		}
+
+		deleteError := cc.AppContext.Database.Unscoped().Delete(&serviceModel).Error
+
+		if deleteError != nil {
+			raven.CaptureError(deleteError, nil)
+			return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceCouldNotBeRemovedError, Success: false})
+		}
+
+		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: "", Success: true})
+
 	}
 
-	deleteError := cc.AppContext.Database.Unscoped().Delete(&serviceModel).Error
-
-	if deleteError != nil {
-		raven.CaptureError(deleteError, nil)
-		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceCouldNotBeRemovedError, Success: false})
-	}
-
-	return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: "", Success: true})
+	return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrInvalidRegisterKeyError, Success: false})
 
 }
 
@@ -94,7 +100,7 @@ func RetrieveAllServicesAction(c echo.Context) error {
 
 	if findError != nil {
 		raven.CaptureError(findError, nil)
-		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrRetrievingAllServicesError, Success: false})
+		return c.JSON(http.StatusOK, &responses.AllServicesResponse{ErrorMessage: util.StrRetrievingAllServicesError, Success: false})
 	}
 
 	return c.JSON(http.StatusOK, &responses.AllServicesResponse{ErrorMessage: "", Services: allServices, Success: true})
@@ -104,9 +110,9 @@ func ServiceCheckinAction(c echo.Context) error {
 
 	cc := c.(*util.EndpointContext)
 
-	serviceModelSubmitted := new(models.ServiceModel)
+	serviceCheckInForm := new(forms.ServiceCheckInForm)
 
-	jsonBindError := cc.Context.Bind(serviceModelSubmitted)
+	jsonBindError := cc.Context.Bind(serviceCheckInForm)
 
 	if jsonBindError != nil {
 		raven.CaptureError(jsonBindError, nil)
@@ -115,7 +121,7 @@ func ServiceCheckinAction(c echo.Context) error {
 
 	var serviceModel models.ServiceModel
 
-	findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceModelSubmitted.UUID).Error
+	findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceCheckInForm.ServiceUUID).Error
 
 	if findError != nil {
 		raven.CaptureError(findError, nil)
@@ -123,6 +129,7 @@ func ServiceCheckinAction(c echo.Context) error {
 	}
 
 	serviceModel.LastCheckIn = time.Now().UTC()
+	serviceModel.Active = true
 
 	updateError := cc.AppContext.Database.Save(serviceModel).Error
 

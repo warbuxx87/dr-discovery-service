@@ -120,9 +120,10 @@ func main() {
 		e.GET("/action/logout", api.LogoutAction)
 		e.POST("/action/login", api.LoginAction)
 
-		e.POST("/action/register_service", api.RegisterServiceAction)
-		e.POST("/action/unregister_service", api.UnRegisterServiceAction)
-		e.POST("/action/retrieve_services", api.RetrieveAllServicesAction)
+		e.POST("/v1/action/register_service", api.RegisterServiceAction)
+		e.POST("/v1/action/unregister_service", api.UnRegisterServiceAction)
+		e.POST("/v1/action/retrieve_services", api.RetrieveAllServicesAction)
+		e.POST("/v1/action/service_check_in", api.ServiceCheckinAction)
 
 		e.Logger.Fatal(e.Start(config.ListenIp + ":" + strconv.Itoa(config.ListenPort)))
 
