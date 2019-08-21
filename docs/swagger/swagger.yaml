@@ -11,9 +11,9 @@ definitions:
     type: object
   forms.ServiceRegisterForm:
     properties:
-      register_key:
+      alias:
         type: string
-      service_alias:
+      register_key:
         type: string
     type: object
   forms.ServiceUnRegisterForm:

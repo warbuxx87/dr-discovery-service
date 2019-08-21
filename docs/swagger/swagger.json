@@ -163,10 +163,10 @@
         "forms.ServiceRegisterForm": {
             "type": "object",
             "properties": {
-                "register_key": {
+                "alias": {
                     "type": "string"
                 },
-                "service_alias": {
+                "register_key": {
                     "type": "string"
                 }
             }
