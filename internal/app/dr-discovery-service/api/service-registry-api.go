@@ -39,7 +39,7 @@ func RegisterServiceAction(c echo.Context) error {
 
 		var serviceModel models.ServiceModel
 
-		findError := cc.AppContext.Database.Find(&serviceModel, "service_alias", serviceRegisterForm.ServiceAlias).Error
+		findError := cc.AppContext.Database.Find(&serviceModel, "service_alias", serviceRegisterForm.Alias).Error
 
 		if findError == nil {
 			return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrServiceAlreadyRegisteredError, Success: false})
@@ -48,7 +48,7 @@ func RegisterServiceAction(c echo.Context) error {
 		serviceModel.UUID = uuid.NewV4().String()
 		serviceModel.AccessToken = uuid.NewV4().String()
 		serviceModel.LastCheckIn = time.Now().UTC()
-		serviceModel.Alias = serviceRegisterForm.ServiceAlias
+		serviceModel.Alias = serviceRegisterForm.Alias
 		serviceModel.Active = true
 
 		saveModelError := cc.AppContext.Database.Save(&serviceModel).Error
