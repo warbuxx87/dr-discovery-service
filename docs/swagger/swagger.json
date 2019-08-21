@@ -1,0 +1,242 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "This service provides and facilitates the service discovery",
+        "title": "Alkemi - Data Relay Discovery Service",
+        "contact": {
+            "name": "Raynaldo Rivera",
+            "url": "https://alkemi.ai",
+            "email": "royal@alkemi.ai"
+        },
+        "license": {
+            "name": "Proprietary"
+        },
+        "version": "1.0"
+    },
+    "host": "127.0.0.1:7050",
+    "basePath": "/",
+    "paths": {
+        "/v1/action/register_service": {
+            "post": {
+                "description": "Registers a services with the service registry",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Public"
+                ],
+                "summary": "Registers a services with the service registry",
+                "parameters": [
+                    {
+                        "description": "Service Register Form",
+                        "name": "serviceRegisterForm",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "$ref": "#/definitions/forms.ServiceRegisterForm"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/responses.ServiceRegistrationResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/action/retrieve_services": {
+            "get": {
+                "description": "Returns a list of all current services that are active",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Public"
+                ],
+                "summary": "Returns a list of all current services that are active",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/responses.AllServicesResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/action/service_check_in": {
+            "post": {
+                "description": "Performs a checkin action for a specified service",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Public"
+                ],
+                "summary": "Performs a checkin action for a specified service",
+                "parameters": [
+                    {
+                        "description": "Service CheckIn Form",
+                        "name": "serviceCheckInForm",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "$ref": "#/definitions/forms.ServiceCheckInForm"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/responses.SuccessFailureResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/action/unregister_service": {
+            "post": {
+                "description": "Removes a service from the service registry",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Public"
+                ],
+                "summary": "Removes a service from the service registry",
+                "parameters": [
+                    {
+                        "description": "Service UnRegister Form",
+                        "name": "unRegisterServiceForm",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "$ref": "#/definitions/forms.ServiceUnRegisterForm"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/responses.ServiceRegistrationResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "forms.ServiceCheckInForm": {
+            "type": "object",
+            "properties": {
+                "sent_time": {
+                    "type": "string"
+                },
+                "service_uuid": {
+                    "type": "string"
+                }
+            }
+        },
+        "forms.ServiceRegisterForm": {
+            "type": "object",
+            "properties": {
+                "register_key": {
+                    "type": "string"
+                },
+                "service_alias": {
+                    "type": "string"
+                }
+            }
+        },
+        "forms.ServiceUnRegisterForm": {
+            "type": "object",
+            "properties": {
+                "register_key": {
+                    "type": "string"
+                },
+                "service_uuid": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.ServiceModel": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean"
+                },
+                "last_check_in": {
+                    "type": "string"
+                },
+                "service_alias": {
+                    "type": "string"
+                },
+                "uuid": {
+                    "type": "string"
+                }
+            }
+        },
+        "responses.AllServicesResponse": {
+            "type": "object",
+            "properties": {
+                "error_message": {
+                    "type": "string"
+                },
+                "services": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.ServiceModel"
+                    }
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "responses.ServiceRegistrationResponse": {
+            "type": "object",
+            "properties": {
+                "error_message": {
+                    "type": "string"
+                },
+                "service_uuid": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "responses.SuccessFailureResponse": {
+            "type": "object",
+            "properties": {
+                "error_message": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        }
+    }
+}

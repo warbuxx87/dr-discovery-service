@@ -12,6 +12,16 @@ import (
 	"time"
 )
 
+// Register with the service registry godoc
+// @Summary Registers a services with the service registry
+// @Description Registers a services with the service registry
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Param serviceRegisterForm body forms.ServiceRegisterForm true "Service Register Form"
+// @Success 200 {object} responses.ServiceRegistrationResponse ""
+// @Failure 200 {object} responses.ServiceRegistrationResponse ""
+// @Router /v1/action/register_service [post]
 func RegisterServiceAction(c echo.Context) error {
 
 	cc := c.(*util.EndpointContext)
@@ -51,6 +61,16 @@ func RegisterServiceAction(c echo.Context) error {
 
 }
 
+// UnRegisters a service from the service registry godoc
+// @Summary Removes a service from the service registry
+// @Description Removes a service from the service registry
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Param unRegisterServiceForm body forms.ServiceUnRegisterForm true "Service UnRegister Form"
+// @Success 200 {object} responses.ServiceRegistrationResponse ""
+// @Failure 200 {object} responses.ServiceRegistrationResponse ""
+// @Router /v1/action/unregister_service [post]
 func UnRegisterServiceAction(c echo.Context) error {
 
 	cc := c.(*util.EndpointContext)
@@ -90,6 +110,15 @@ func UnRegisterServiceAction(c echo.Context) error {
 
 }
 
+// Retrieve list of current services godoc
+// @Summary Returns a list of all current services that are active
+// @Description Returns a list of all current services that are active
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Success 200 {object} responses.AllServicesResponse ""
+// @Failure 200 {object} responses.AllServicesResponse ""
+// @Router /v1/action/retrieve_services [get]
 func RetrieveAllServicesAction(c echo.Context) error {
 
 	cc := c.(*util.EndpointContext)
@@ -106,6 +135,16 @@ func RetrieveAllServicesAction(c echo.Context) error {
 	return c.JSON(http.StatusOK, &responses.AllServicesResponse{ErrorMessage: "", Services: allServices, Success: true})
 }
 
+// Registered Service Checkin godoc
+// @Summary Performs a checkin action for a specified service
+// @Description Performs a checkin action for a specified service
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Param serviceCheckInForm body forms.ServiceCheckInForm true "Service CheckIn Form"
+// @Success 200 {object} responses.SuccessFailureResponse ""
+// @Failure 200 {object} responses.SuccessFailureResponse ""
+// @Router /v1/action/service_check_in [post]
 func ServiceCheckinAction(c echo.Context) error {
 
 	cc := c.(*util.EndpointContext)

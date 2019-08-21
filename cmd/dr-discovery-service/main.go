@@ -45,6 +45,19 @@ func init() {
 	logrus.SetLevel(logrus.InfoLevel)
 }
 
+// @title Alkemi - Data Relay Discovery Service
+// @version 1.0
+// @description This service provides and facilitates the service discovery
+
+// @contact.name Raynaldo Rivera
+// @contact.url https://alkemi.ai
+// @contact.email royal@alkemi.ai
+
+// @license.name Proprietary
+// @license.url
+
+// @host 127.0.0.1:7050
+// @BasePath /
 func main() {
 
 	util.ShowBanner()
@@ -122,7 +135,7 @@ func main() {
 
 		e.POST("/v1/action/register_service", api.RegisterServiceAction)
 		e.POST("/v1/action/unregister_service", api.UnRegisterServiceAction)
-		e.POST("/v1/action/retrieve_services", api.RetrieveAllServicesAction)
+		e.GET("/v1/action/retrieve_services", api.RetrieveAllServicesAction)
 		e.POST("/v1/action/service_check_in", api.ServiceCheckinAction)
 
 		e.Logger.Fatal(e.Start(config.ListenIp + ":" + strconv.Itoa(config.ListenPort)))

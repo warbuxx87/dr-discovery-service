@@ -1,0 +1,158 @@
+basePath: /
+definitions:
+  forms.ServiceCheckInForm:
+    properties:
+      sent_time:
+        type: string
+      service_uuid:
+        type: string
+    type: object
+  forms.ServiceRegisterForm:
+    properties:
+      register_key:
+        type: string
+      service_alias:
+        type: string
+    type: object
+  forms.ServiceUnRegisterForm:
+    properties:
+      register_key:
+        type: string
+      service_uuid:
+        type: string
+    type: object
+  models.ServiceModel:
+    properties:
+      active:
+        type: boolean
+      last_check_in:
+        type: string
+      service_alias:
+        type: string
+      uuid:
+        type: string
+    type: object
+  responses.AllServicesResponse:
+    properties:
+      error_message:
+        type: string
+      services:
+        items:
+          $ref: '#/definitions/models.ServiceModel'
+        type: array
+      success:
+        type: boolean
+    type: object
+  responses.ServiceRegistrationResponse:
+    properties:
+      error_message:
+        type: string
+      service_uuid:
+        type: string
+      success:
+        type: boolean
+    type: object
+  responses.SuccessFailureResponse:
+    properties:
+      error_message:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: 127.0.0.1:7050
+info:
+  contact:
+    email: royal@alkemi.ai
+    name: Raynaldo Rivera
+    url: https://alkemi.ai
+  description: This service provides and facilitates the service discovery
+  license:
+    name: Proprietary
+  title: Alkemi - Data Relay Discovery Service
+  version: "1.0"
+paths:
+  /v1/action/register_service:
+    post:
+      consumes:
+      - application/json
+      description: Registers a services with the service registry
+      parameters:
+      - description: Service Register Form
+        in: body
+        name: serviceRegisterForm
+        required: true
+        schema:
+          $ref: '#/definitions/forms.ServiceRegisterForm'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.ServiceRegistrationResponse'
+      summary: Registers a services with the service registry
+      tags:
+      - Public
+  /v1/action/retrieve_services:
+    get:
+      consumes:
+      - application/json
+      description: Returns a list of all current services that are active
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.AllServicesResponse'
+      summary: Returns a list of all current services that are active
+      tags:
+      - Public
+  /v1/action/service_check_in:
+    post:
+      consumes:
+      - application/json
+      description: Performs a checkin action for a specified service
+      parameters:
+      - description: Service CheckIn Form
+        in: body
+        name: serviceCheckInForm
+        required: true
+        schema:
+          $ref: '#/definitions/forms.ServiceCheckInForm'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.SuccessFailureResponse'
+      summary: Performs a checkin action for a specified service
+      tags:
+      - Public
+  /v1/action/unregister_service:
+    post:
+      consumes:
+      - application/json
+      description: Removes a service from the service registry
+      parameters:
+      - description: Service UnRegister Form
+        in: body
+        name: unRegisterServiceForm
+        required: true
+        schema:
+          $ref: '#/definitions/forms.ServiceUnRegisterForm'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.ServiceRegistrationResponse'
+      summary: Removes a service from the service registry
+      tags:
+      - Public
+swagger: "2.0"
