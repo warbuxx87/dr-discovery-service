@@ -1,11 +1,13 @@
 package api
 
 import (
+	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/forms"
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/models"
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/responses"
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/util"
 	"github.com/getsentry/raven-go"
 	"github.com/labstack/echo/v4"
+	uuid "github.com/satori/go.uuid"
 	"net/http"
 	"time"
 )
@@ -14,31 +16,38 @@ func RegisterServiceAction(c echo.Context) error {
 
 	cc := c.(*util.EndpointContext)
 
-	serviceModelSubmitted := new(models.ServiceModel)
+	serviceRegisterForm := new(forms.ServiceRegisterForm)
 
-	jsonBindError := cc.Context.Bind(serviceModelSubmitted)
+	jsonBindError := cc.Context.Bind(serviceRegisterForm)
 
 	if jsonBindError != nil {
 		raven.CaptureError(jsonBindError, nil)
-		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrIncorrectParametersPassed, Success: false})
+		return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrIncorrectParametersPassed, Success: false})
 	}
 
-	var serviceModel models.ServiceModel
+	if serviceRegisterForm.RegisterKey == cc.AppContext.Config.RegisterKey {
 
-	findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceModelSubmitted.UUID).Error
+		var serviceModel models.ServiceModel
 
-	if findError == nil {
-		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceAlreadyRegisteredError, Success: false})
+		findError := cc.AppContext.Database.Find(&serviceModel, "service_alias", serviceRegisterForm.ServiceAlias).Error
+
+		if findError == nil {
+			return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrServiceAlreadyRegisteredError, Success: false})
+		}
+
+		serviceModel.UUID = uuid.NewV4().String()
+
+		saveModelError := cc.AppContext.Database.Save(&serviceModel).Error
+
+		if saveModelError != nil {
+			raven.CaptureError(saveModelError, nil)
+			return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrFailedToSaveServiceError, Success: false})
+		}
+
+		return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: "", Success: true, ServiceUUID: serviceModel.UUID})
 	}
 
-	saveModelError := cc.AppContext.Database.Save(&serviceModel).Error
-
-	if saveModelError != nil {
-		raven.CaptureError(saveModelError, nil)
-		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrFailedToSaveServiceError, Success: false})
-	}
-
-	return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: "", Success: true})
+	return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrInvalidRegisterKeyError, Success: false})
 
 }
 

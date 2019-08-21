@@ -10,4 +10,6 @@ var StrServiceCouldNotBeRemovedError = "Failed to un register service."
 var StrFailedToSaveServiceError = "Failed to register service."
 var StrFailedToUpdateServiceError = "Failed to update service."
 
+var StrInvalidRegisterKeyError = "Invalid Register Key"
+
 var StrUserNotFoundError = "Username / Password combination does not exist."
