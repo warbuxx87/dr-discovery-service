@@ -2,9 +2,11 @@ basePath: /
 definitions:
   forms.ServiceCheckInForm:
     properties:
+      access_token:
+        type: string
       sent_time:
         type: string
-      service_uuid:
+      uuid:
         type: string
     type: object
   forms.ServiceRegisterForm:
@@ -16,18 +18,20 @@ definitions:
     type: object
   forms.ServiceUnRegisterForm:
     properties:
-      register_key:
+      access_token:
         type: string
-      service_uuid:
+      uuid:
         type: string
     type: object
   models.ServiceModel:
     properties:
+      access_token:
+        type: string
       active:
         type: boolean
-      last_check_in:
+      alias:
         type: string
-      service_alias:
+      last_check_in:
         type: string
       uuid:
         type: string
@@ -46,6 +50,8 @@ definitions:
   responses.ServiceRegistrationResponse:
     properties:
       error_message:
+        type: string
+      service_access_token:
         type: string
       service_uuid:
         type: string

@@ -46,6 +46,10 @@ func RegisterServiceAction(c echo.Context) error {
 		}
 
 		serviceModel.UUID = uuid.NewV4().String()
+		serviceModel.AccessToken = uuid.NewV4().String()
+		serviceModel.LastCheckIn = time.Now().UTC()
+		serviceModel.Alias = serviceRegisterForm.ServiceAlias
+		serviceModel.Active = true
 
 		saveModelError := cc.AppContext.Database.Save(&serviceModel).Error
 
@@ -54,7 +58,7 @@ func RegisterServiceAction(c echo.Context) error {
 			return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrFailedToSaveServiceError, Success: false})
 		}
 
-		return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: "", Success: true, ServiceUUID: serviceModel.UUID})
+		return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: "", Success: true, ServiceUUID: serviceModel.UUID, ServiceAccessToken: serviceModel.AccessToken})
 	}
 
 	return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrInvalidRegisterKeyError, Success: false})
@@ -84,16 +88,16 @@ func UnRegisterServiceAction(c echo.Context) error {
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrIncorrectParametersPassed, Success: false})
 	}
 
-	if serviceUnRegisterForm.RegisterKey == cc.AppContext.Config.RegisterKey {
+	var serviceModel models.ServiceModel
 
-		var serviceModel models.ServiceModel
+	findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceUnRegisterForm.UUID).Error
 
-		findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceUnRegisterForm.ServiceUUID).Error
+	if findError != nil {
+		raven.CaptureError(findError, nil)
+		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceNotFoundError, Success: false})
+	}
 
-		if findError != nil {
-			raven.CaptureError(findError, nil)
-			return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceNotFoundError, Success: false})
-		}
+	if serviceUnRegisterForm.AccessToken == serviceModel.AccessToken {
 
 		deleteError := cc.AppContext.Database.Unscoped().Delete(&serviceModel).Error
 
@@ -106,7 +110,7 @@ func UnRegisterServiceAction(c echo.Context) error {
 
 	}
 
-	return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrInvalidRegisterKeyError, Success: false})
+	return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrInvalidAccessTokenError, Success: false})
 
 }
 
@@ -132,7 +136,15 @@ func RetrieveAllServicesAction(c echo.Context) error {
 		return c.JSON(http.StatusOK, &responses.AllServicesResponse{ErrorMessage: util.StrRetrievingAllServicesError, Success: false})
 	}
 
-	return c.JSON(http.StatusOK, &responses.AllServicesResponse{ErrorMessage: "", Services: allServices, Success: true})
+	var servicesToReturn []models.ServiceModel
+
+	// Sanitize the services to remove protected access tokens
+	for _, element := range allServices {
+		element.AccessToken = ""
+		servicesToReturn = append(servicesToReturn, element)
+	}
+
+	return c.JSON(http.StatusOK, &responses.AllServicesResponse{ErrorMessage: "", Services: servicesToReturn, Success: true})
 }
 
 // Registered Service Checkin godoc
@@ -160,23 +172,30 @@ func ServiceCheckinAction(c echo.Context) error {
 
 	var serviceModel models.ServiceModel
 
-	findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceCheckInForm.ServiceUUID).Error
+	findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceCheckInForm.UUID).Error
 
 	if findError != nil {
 		raven.CaptureError(findError, nil)
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceNotFoundError, Success: false})
 	}
 
-	serviceModel.LastCheckIn = time.Now().UTC()
-	serviceModel.Active = true
+	if serviceCheckInForm.AccessToken == serviceModel.AccessToken {
 
-	updateError := cc.AppContext.Database.Save(serviceModel).Error
+		serviceModel.LastCheckIn = time.Now().UTC()
+		serviceModel.Active = true
 
-	if updateError != nil {
-		raven.CaptureError(updateError, nil)
-		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrFailedToUpdateServiceError, Success: false})
+		updateError := cc.AppContext.Database.Save(serviceModel).Error
+
+		if updateError != nil {
+			raven.CaptureError(updateError, nil)
+			return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrFailedToUpdateServiceError, Success: false})
+		}
+
+		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: "", Success: true})
+
+	} else {
+		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrInvalidAccessTokenError, Success: false})
+
 	}
-
-	return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: "", Success: true})
 
 }

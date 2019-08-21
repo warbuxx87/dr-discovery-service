@@ -3,6 +3,7 @@ package forms
 import "time"
 
 type ServiceCheckInForm struct {
-	ServiceUUID string    `json:"service_uuid" form:"service_uuid" query:"service_uuid"`
+	UUID        string    `json:"uuid" form:"uuid" query:"uuid"`
+	AccessToken string    `json:"access_token" form:"access_token" query:"access_token"`
 	SentTime    time.Time `json:"sent_time" form:"sent_time" query:"sent_time"`
 }

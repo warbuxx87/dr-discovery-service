@@ -12,4 +12,6 @@ var StrFailedToUpdateServiceError = "Failed to update service."
 
 var StrInvalidRegisterKeyError = "Invalid Register Key"
 
+var StrInvalidAccessTokenError = "Access Token is invalid"
+
 var StrUserNotFoundError = "Username / Password combination does not exist."

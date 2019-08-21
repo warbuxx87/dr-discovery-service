@@ -113,6 +113,14 @@ func main() {
 		e.Use(session.Middleware(sessions.NewCookieStore([]byte(uuid.NewV4().String()))))
 		e.Use(middleware.Logger())
 
+
+		e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
+			AllowOrigins:     []string{"*"},
+			AllowCredentials: true,
+			AllowMethods:     []string{echo.OPTIONS, echo.GET, echo.POST},
+		}))
+
+
 		templates := make(map[string]*template.Template)
 
 		templates["login.html"] = template.Must(template.ParseFiles("templates/login.html", "templates/base.html"))
