@@ -65,7 +65,7 @@ definitions:
       success:
         type: boolean
     type: object
-host: 127.0.0.1:7050
+host: 127.0.0.1:7060
 info:
   contact:
     email: royal@alkemi.ai

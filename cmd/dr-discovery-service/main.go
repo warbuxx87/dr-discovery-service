@@ -56,7 +56,7 @@ func init() {
 // @license.name Proprietary
 // @license.url
 
-// @host 127.0.0.1:7050
+// @host 127.0.0.1:7060
 // @BasePath /
 func main() {
 

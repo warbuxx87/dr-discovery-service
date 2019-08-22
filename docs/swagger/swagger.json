@@ -13,7 +13,7 @@
         },
         "version": "1.0"
     },
-    "host": "127.0.0.1:7050",
+    "host": "127.0.0.1:7060",
     "basePath": "/",
     "paths": {
         "/v1/action/register_service": {
