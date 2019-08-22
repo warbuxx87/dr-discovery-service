@@ -39,7 +39,7 @@ func RegisterServiceAction(c echo.Context) error {
 
 		var serviceModel models.ServiceModel
 
-		findError := cc.AppContext.Database.Find(&serviceModel, "alias", serviceRegisterForm.Alias).Error
+		findError := cc.AppContext.Database.Find(&serviceModel, "alias = ?", serviceRegisterForm.Alias).Error
 
 		if findError == nil {
 			return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrServiceAlreadyRegisteredError, Success: false})
@@ -90,7 +90,7 @@ func UnRegisterServiceAction(c echo.Context) error {
 
 	var serviceModel models.ServiceModel
 
-	findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceUnRegisterForm.UUID).Error
+	findError := cc.AppContext.Database.Find(&serviceModel, "uuid = ?", serviceUnRegisterForm.UUID).Error
 
 	if findError != nil {
 		raven.CaptureError(findError, nil)
@@ -172,7 +172,7 @@ func ServiceCheckinAction(c echo.Context) error {
 
 	var serviceModel models.ServiceModel
 
-	findError := cc.AppContext.Database.Find(&serviceModel, "uuid", serviceCheckInForm.UUID).Error
+	findError := cc.AppContext.Database.Find(&serviceModel, "uuid = ?", serviceCheckInForm.UUID).Error
 
 	if findError != nil {
 		raven.CaptureError(findError, nil)
