@@ -18,6 +18,7 @@ import (
 	"html/template"
 	"os"
 	"strconv"
+	"time"
 )
 
 func connectToDatabase(config *util.Configuration) (*gorm.DB, error) {
@@ -97,6 +98,45 @@ func main() {
 			logrus.WithFields(logrus.Fields{}).Error(sentrySetDSNError)
 		}
 
+		// The service update function will remove services after 30 seconds of no checkin.
+		// TODO: Move this to a nicer area
+		go func() {
+
+			for {
+
+				var allServices []models.ServiceModel
+
+				findError := dataContext.Database.Find(&allServices).Error
+
+				if findError != nil {
+					raven.CaptureError(findError, nil)
+					logrus.Error(findError)
+				}
+
+				for _, element := range allServices {
+
+					currentTime := time.Now().UTC()
+					difference := currentTime.Sub(element.LastCheckIn)
+
+					if difference.Seconds() >= float64(config.CheckInTimeout) {
+
+						logrus.Info("Service (" + element.UUID + " - " + element.Alias + ") : Removed from registry due to checkin timeout")
+
+						deleteError := dataContext.Database.Unscoped().Delete(&element).Error
+
+						if deleteError != nil {
+							raven.CaptureError(deleteError, nil)
+							logrus.Error(deleteError)
+						}
+
+					}
+				}
+
+				time.Sleep(time.Duration(15) * time.Second)
+			}
+
+		}()
+
 		e := echo.New()
 		e.Debug = true
 
@@ -113,13 +153,11 @@ func main() {
 		e.Use(session.Middleware(sessions.NewCookieStore([]byte(uuid.NewV4().String()))))
 		e.Use(middleware.Logger())
 
-
 		e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
 			AllowOrigins:     []string{"*"},
 			AllowCredentials: true,
 			AllowMethods:     []string{echo.OPTIONS, echo.GET, echo.POST},
 		}))
-
 
 		templates := make(map[string]*template.Template)
 

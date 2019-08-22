@@ -14,6 +14,7 @@ type Configuration struct {
 	SentryUrl   string
 	RegisterKey string
 
+	CheckInTimeout int
 	// 0 = Info, 1 = Debug
 	LogLevel int
 }
