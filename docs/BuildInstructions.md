@@ -1,4 +1,4 @@
-# Build Insturctions
+# Build Instructions
 
 ## To build
 go build bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
