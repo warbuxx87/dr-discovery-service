@@ -6,7 +6,7 @@ import (
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/util"
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/views"
 	"encoding/gob"
-	"github.com/getsentry/raven-go"
+	"github.com/getsentry/sentry-go"
 	"github.com/gorilla/sessions"
 	"github.com/jinzhu/gorm"
 	_ "github.com/jinzhu/gorm/dialects/sqlite"
@@ -81,6 +81,7 @@ func main() {
 
 		if databaseError != nil {
 			logrus.Error(databaseError, nil)
+			sentry.CaptureException(databaseError)
 			return
 		} else {
 			logrus.Info("Successfully connected to database")
@@ -92,10 +93,13 @@ func main() {
 		dataContext.Config = config
 		dataContext.Database = databaseConnection
 
-		sentrySetDSNError := raven.SetDSN(config.SentryUrl)
+		sentrySetDSNError := sentry.Init(sentry.ClientOptions{
+			Dsn: config.SentryUrl,
+		})
 
 		if sentrySetDSNError != nil {
 			logrus.WithFields(logrus.Fields{}).Error(sentrySetDSNError)
+			sentry.CaptureException(databaseError)
 		}
 
 		// The service update function will remove services after 30 seconds of no checkin.
@@ -109,8 +113,8 @@ func main() {
 				findError := dataContext.Database.Find(&allServices).Error
 
 				if findError != nil {
-					raven.CaptureError(findError, nil)
 					logrus.Error(findError)
+					sentry.CaptureException(findError)
 				}
 
 				for _, element := range allServices {
@@ -125,8 +129,8 @@ func main() {
 						deleteError := dataContext.Database.Unscoped().Delete(&element).Error
 
 						if deleteError != nil {
-							raven.CaptureError(deleteError, nil)
 							logrus.Error(deleteError)
+							sentry.CaptureException(deleteError)
 						}
 
 					}

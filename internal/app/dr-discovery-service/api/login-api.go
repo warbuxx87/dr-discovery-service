@@ -6,7 +6,8 @@ import (
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/util"
 	"crypto/sha256"
 	"fmt"
-	"github.com/getsentry/raven-go"
+	"github.com/sirupsen/logrus"
+	"github.com/getsentry/sentry-go"
 	"github.com/gorilla/sessions"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo-contrib/session"
@@ -22,14 +23,16 @@ func LoginAction(c echo.Context) error {
 	jsonBindError := cc.Context.Bind(loginForm)
 
 	if jsonBindError != nil {
-		raven.CaptureError(jsonBindError, nil)
+		logrus.Error(jsonBindError)
+		sentry.CaptureException(jsonBindError)
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrNotCurrentlyLoggedIn, Success: false})
 	}
 
 	userModel, userModelError := util.RetrieveUserModelByUsername(cc.AppContext.Database, loginForm.Username)
 
 	if userModelError != nil {
-		raven.CaptureError(userModelError, nil)
+		logrus.Error(userModelError)
+		sentry.CaptureException(userModelError)
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrUserNotFoundError, Success: false})
 	}
 
@@ -51,7 +54,8 @@ func LoginAction(c echo.Context) error {
 		saveFailed := dateSession.Save(cc.Context.Request(), cc.Context.Response())
 
 		if saveFailed != nil {
-			raven.CaptureError(saveFailed, nil)
+			logrus.Error(saveFailed)
+			sentry.CaptureException(saveFailed)
 			return saveFailed
 		}
 
@@ -81,7 +85,8 @@ func LogoutAction(c echo.Context) error {
 	saveFailed := dateSession.Save(cc.Context.Request(), cc.Context.Response())
 
 	if saveFailed != nil {
-		raven.CaptureError(saveFailed, nil)
+		logrus.Error(saveFailed)
+		sentry.CaptureException(saveFailed)
 		return saveFailed
 	}
 
