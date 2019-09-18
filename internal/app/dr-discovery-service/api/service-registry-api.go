@@ -5,7 +5,8 @@ import (
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/models"
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/responses"
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/util"
-	"github.com/getsentry/raven-go"
+	"github.com/sirupsen/logrus"
+	"github.com/getsentry/sentry-go"
 	"github.com/labstack/echo/v4"
 	uuid "github.com/satori/go.uuid"
 	"net/http"
@@ -31,7 +32,8 @@ func RegisterServiceAction(c echo.Context) error {
 	jsonBindError := cc.Context.Bind(serviceRegisterForm)
 
 	if jsonBindError != nil {
-		raven.CaptureError(jsonBindError, nil)
+		logrus.Error(jsonBindError)
+		sentry.CaptureException(jsonBindError)
 		return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrIncorrectParametersPassed, Success: false})
 	}
 
@@ -54,7 +56,8 @@ func RegisterServiceAction(c echo.Context) error {
 		saveModelError := cc.AppContext.Database.Save(&serviceModel).Error
 
 		if saveModelError != nil {
-			raven.CaptureError(saveModelError, nil)
+			logrus.Error(saveModelError)
+			sentry.CaptureException(saveModelError)
 			return c.JSON(http.StatusOK, &responses.ServiceRegistrationResponse{ErrorMessage: util.StrFailedToSaveServiceError, Success: false})
 		}
 
@@ -84,7 +87,8 @@ func UnRegisterServiceAction(c echo.Context) error {
 	jsonBindError := cc.Context.Bind(serviceUnRegisterForm)
 
 	if jsonBindError != nil {
-		raven.CaptureError(jsonBindError, nil)
+		logrus.Error(jsonBindError)
+		sentry.CaptureException(jsonBindError)
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrIncorrectParametersPassed, Success: false})
 	}
 
@@ -93,7 +97,8 @@ func UnRegisterServiceAction(c echo.Context) error {
 	findError := cc.AppContext.Database.Find(&serviceModel, "uuid = ?", serviceUnRegisterForm.UUID).Error
 
 	if findError != nil {
-		raven.CaptureError(findError, nil)
+		logrus.Error(findError)
+		sentry.CaptureException(findError)
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceNotFoundError, Success: false})
 	}
 
@@ -102,7 +107,8 @@ func UnRegisterServiceAction(c echo.Context) error {
 		deleteError := cc.AppContext.Database.Unscoped().Delete(&serviceModel).Error
 
 		if deleteError != nil {
-			raven.CaptureError(deleteError, nil)
+			logrus.Error(deleteError)
+			sentry.CaptureException(deleteError)
 			return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceCouldNotBeRemovedError, Success: false})
 		}
 
@@ -132,7 +138,8 @@ func RetrieveAllServicesAction(c echo.Context) error {
 	findError := cc.AppContext.Database.Find(&allServices).Error
 
 	if findError != nil {
-		raven.CaptureError(findError, nil)
+		logrus.Error(findError)
+		sentry.CaptureException(findError)
 		return c.JSON(http.StatusOK, &responses.AllServicesResponse{ErrorMessage: util.StrRetrievingAllServicesError, Success: false})
 	}
 
@@ -166,7 +173,8 @@ func ServiceCheckinAction(c echo.Context) error {
 	jsonBindError := cc.Context.Bind(serviceCheckInForm)
 
 	if jsonBindError != nil {
-		raven.CaptureError(jsonBindError, nil)
+		logrus.Error(jsonBindError)
+		sentry.CaptureException(jsonBindError)
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrIncorrectParametersPassed, Success: false})
 	}
 
@@ -175,7 +183,8 @@ func ServiceCheckinAction(c echo.Context) error {
 	findError := cc.AppContext.Database.Find(&serviceModel, "uuid = ?", serviceCheckInForm.UUID).Error
 
 	if findError != nil {
-		raven.CaptureError(findError, nil)
+		logrus.Error(findError)
+		sentry.CaptureException(findError)
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrServiceNotFoundError, Success: false})
 	}
 
@@ -187,7 +196,8 @@ func ServiceCheckinAction(c echo.Context) error {
 		updateError := cc.AppContext.Database.Save(serviceModel).Error
 
 		if updateError != nil {
-			raven.CaptureError(updateError, nil)
+			logrus.Error(updateError)
+			sentry.CaptureException(updateError)
 			return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrFailedToUpdateServiceError, Success: false})
 		}
 
