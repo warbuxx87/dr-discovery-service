@@ -99,7 +99,6 @@ func main() {
 
 		if sentrySetDSNError != nil {
 			logrus.WithFields(logrus.Fields{}).Error(sentrySetDSNError)
-			sentry.CaptureException(databaseError)
 		}
 
 		// The service update function will remove services after 30 seconds of no checkin.
