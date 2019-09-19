@@ -18,7 +18,6 @@ import (
 	"html/template"
 	"os"
 	"strconv"
-	"time"
 	"flag"
 )
 
@@ -115,44 +114,8 @@ func main() {
 		logrus.WithFields(logrus.Fields{}).Error(sentrySetDSNError)
 	}
 
-	// The service update function will remove services after 30 seconds of no checkin.
-	// TODO: Move this to a nicer area
-	go func() {
-
-		for {
-
-			var allServices []models.ServiceModel
-
-			findError := dataContext.Database.Find(&allServices).Error
-
-			if findError != nil {
-				logrus.Error(findError)
-				sentry.CaptureException(findError)
-			}
-
-			for _, element := range allServices {
-
-				currentTime := time.Now().UTC()
-				difference := currentTime.Sub(element.LastCheckIn)
-
-				if difference.Seconds() >= float64(config.CheckInTimeout) {
-
-					logrus.Info("Service (" + element.UUID + " - " + element.Alias + ") : Removed from registry due to checkin timeout")
-
-					deleteError := dataContext.Database.Unscoped().Delete(&element).Error
-
-					if deleteError != nil {
-						logrus.Error(deleteError)
-						sentry.CaptureException(deleteError)
-					}
-
-				}
-			}
-
-			time.Sleep(time.Duration(15) * time.Second)
-		}
-
-	}()
+	// The service update function will remove services after (30) seconds of no checkin.
+	go util.ServiceUpdateHeartbeatCheck(&dataContext, config.CheckInTimeout)
 
 	e := echo.New()
 	e.Debug = true
