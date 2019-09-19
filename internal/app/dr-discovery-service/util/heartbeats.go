@@ -7,7 +7,7 @@ import (
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/models"
 )
 
-func ServiceUpdateHeartbeatCheck(seconds int, dataContext *DataContext) {
+func ServiceUpdateHeartbeatCheck(dataContext *DataContext, seconds int) {
 
 		for {
 
