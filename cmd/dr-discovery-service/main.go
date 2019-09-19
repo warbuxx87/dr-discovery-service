@@ -115,7 +115,7 @@ func main() {
 	}
 
 	// The service update function will remove services after (30) seconds of no checkin.
-	go util.ServiceUpdateHeartbeatCheck(config.CheckInTimeout, &dataContext)
+	go util.ServiceUpdateHeartbeatCheck(&dataContext, config.CheckInTimeout)
 
 	e := echo.New()
 	e.Debug = true
