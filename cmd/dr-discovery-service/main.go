@@ -90,6 +90,14 @@ func main() {
 
 	}
 
+	sentrySetDSNError := sentry.Init(sentry.ClientOptions{
+		Dsn: config.SentryUrl,
+	})
+
+	if sentrySetDSNError != nil {
+		logrus.WithFields(logrus.Fields{}).Error(sentrySetDSNError)
+	}
+
 	databaseConnection, databaseError := connectToDatabase(config)
 
 	if databaseError != nil {
@@ -105,14 +113,6 @@ func main() {
 
 	dataContext.Config = config
 	dataContext.Database = databaseConnection
-
-	sentrySetDSNError := sentry.Init(sentry.ClientOptions{
-		Dsn: config.SentryUrl,
-	})
-
-	if sentrySetDSNError != nil {
-		logrus.WithFields(logrus.Fields{}).Error(sentrySetDSNError)
-	}
 
 	// The service update function will remove services after (30) seconds of no checkin.
 	go util.ServiceUpdateHeartbeatCheck(&dataContext, config.CheckInTimeout)
