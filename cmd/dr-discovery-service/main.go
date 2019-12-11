@@ -19,6 +19,7 @@ import (
 	"os"
 	"strconv"
 	"flag"
+	"time"
 )
 
 func connectToDatabase(config *util.Configuration) (*gorm.DB, error) {
@@ -114,6 +115,8 @@ func main() {
 	dataContext.Config = config
 	dataContext.Database = databaseConnection
 
+	// createTestService(databaseConnection)
+
 	// The service update function will remove services after (30) seconds of no checkin.
 	go util.ServiceUpdateHeartbeatCheck(&dataContext, config.CheckInTimeout)
 
@@ -165,4 +168,16 @@ func main() {
 	e.POST("/v1/action/service_check_in", api.ServiceCheckinAction)
 
 	e.Logger.Fatal(e.Start(config.ListenIp + ":" + strconv.Itoa(config.ListenPort)))
+}
+
+func createTestService(db *gorm.DB) {
+	serviceModel := &models.ServiceModel{}
+	serviceModel.UUID = uuid.NewV4().String()
+	serviceModel.AccessToken = uuid.NewV4().String()
+	serviceModel.LastCheckIn = time.Now().UTC()
+	serviceModel.Alias = "TestAlias"
+	serviceModel.Active = true
+
+	logrus.Info(db.Save(serviceModel).Error)
+	logrus.Info("Created serviceModel!")
 }
