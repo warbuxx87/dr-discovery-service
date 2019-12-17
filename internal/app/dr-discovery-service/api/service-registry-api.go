@@ -5,10 +5,10 @@ import (
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/models"
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/responses"
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/util"
-	"github.com/sirupsen/logrus"
 	"github.com/getsentry/sentry-go"
 	"github.com/labstack/echo/v4"
 	uuid "github.com/satori/go.uuid"
+	"github.com/sirupsen/logrus"
 	"net/http"
 	"time"
 )
@@ -150,7 +150,6 @@ func RetrieveAllServicesAction(c echo.Context) error {
 		element.AccessToken = ""
 		servicesToReturn = append(servicesToReturn, element)
 	}
-
 	return c.JSON(http.StatusOK, &responses.AllServicesResponse{ErrorMessage: "", Services: servicesToReturn, Success: true})
 }
 
@@ -205,7 +204,5 @@ func ServiceCheckinAction(c echo.Context) error {
 
 	} else {
 		return c.JSON(http.StatusOK, &responses.SuccessFailureResponse{ErrorMessage: util.StrInvalidAccessTokenError, Success: false})
-
 	}
-
 }
