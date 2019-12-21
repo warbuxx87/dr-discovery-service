@@ -4,9 +4,9 @@
         "description": "This service provides and facilitates the service discovery",
         "title": "Alkemi - Data Relay Discovery Service",
         "contact": {
-            "name": "Raynaldo Rivera",
-            "url": "https://alkemi.ai",
-            "email": "royal@alkemi.ai"
+            "name": "Alkemi",
+            "url": "https://alkemi.network",
+            "email": "dev@alkemi.ai"
         },
         "license": {
             "name": "Proprietary"

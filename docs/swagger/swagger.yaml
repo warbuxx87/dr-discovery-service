@@ -68,9 +68,9 @@ definitions:
 host: 127.0.0.1:7060
 info:
   contact:
-    email: royal@alkemi.ai
-    name: Raynaldo Rivera
-    url: https://alkemi.ai
+    email: dev@alkemi.ai
+    name: Alkemi
+    url: https://alkemi.network
   description: This service provides and facilitates the service discovery
   license:
     name: Proprietary

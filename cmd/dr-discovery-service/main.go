@@ -6,6 +6,7 @@ import (
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/util"
 	"bitbucket.org/project-alkemi/dr-discovery-service/internal/app/dr-discovery-service/views"
 	"encoding/gob"
+	"flag"
 	"github.com/getsentry/sentry-go"
 	"github.com/gorilla/sessions"
 	"github.com/jinzhu/gorm"
@@ -18,7 +19,6 @@ import (
 	"html/template"
 	"os"
 	"strconv"
-	"flag"
 	"time"
 )
 
@@ -51,9 +51,9 @@ func init() {
 // @version 1.0
 // @description This service provides and facilitates the service discovery
 
-// @contact.name Raynaldo Rivera
-// @contact.url https://alkemi.ai
-// @contact.email royal@alkemi.ai
+// @contact.name Alkemi
+// @contact.url https://alkemi.network
+// @contact.email dev@alkemi.ai
 
 // @license.name Proprietary
 // @license.url
@@ -64,15 +64,14 @@ func main() {
 
 	util.ShowBanner()
 
-       prod := flag.Bool("prod", false, "Use '$go run ./cmd/... -prod' to set to true, changing default configuration file from 'dev.json' to 'config.json'")
-        flag.Parse()
-        var configFilename string
-        if *prod {
-                configFilename = "config.json"
-        }else {
-                configFilename = "dev.json"
-        }
-
+	prod := flag.Bool("prod", false, "Use '$go run ./cmd/... -prod' to set to true, changing default configuration file from 'dev.json' to 'config.json'")
+	flag.Parse()
+	var configFilename string
+	if *prod {
+		configFilename = "config.json"
+	} else {
+		configFilename = "dev.json"
+	}
 
 	config, configLoadError := util.LoadConfigurationFile(configFilename)
 
