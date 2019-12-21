@@ -18,5 +18,4 @@ build/
 .idea/
 
 *.lock
-config.json
 datacache.db
