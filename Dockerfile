@@ -4,4 +4,4 @@ RUN mkdir /app
 COPY . /app
 WORKDIR /app
 EXPOSE 7060
-ENTRYPOINT [ "/app/cmd/dr-discovery-service/dr-discovery-service" ]
+ENTRYPOINT [ "/app/cmd/dr-discovery-service/dr-discovery-service", "--prod" ]

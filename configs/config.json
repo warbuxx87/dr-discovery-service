@@ -1,8 +1,9 @@
 {
   "ListenIp": "0.0.0.0",
   "ListenPort": 7060,
-  "SentryUrl": "",
-  "RegisterKey":"registerme",
+  "SentryUrl": "https://a3dfe6261602427989d0aee3d5e0b619@sentry.io/1871583",
+  "RegisterKey":"***REMOVED***",
+  "JWTSecret": "***REMOVED***",
   "CheckInTimeout": 30,
   "LogLevel": 1
 }
