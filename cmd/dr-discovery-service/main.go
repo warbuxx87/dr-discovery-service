@@ -49,7 +49,7 @@ func init() {
 
 // @title Alkemi - Data Relay Discovery Service
 // @version 1.0
-// @description This service provides and facilitates the service discovery
+// @description This service provides and facilitates the data service discovery
 
 // @contact.name Alkemi
 // @contact.url https://alkemi.network
@@ -115,7 +115,6 @@ func main() {
 	dataContext.Database = databaseConnection
 
 	// createTestService(databaseConnection)
-
 	// The service update function will remove services after (30) seconds of no checkin.
 	go util.ServiceUpdateHeartbeatCheck(&dataContext, config.CheckInTimeout)
 

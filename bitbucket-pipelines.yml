@@ -36,7 +36,7 @@ pipelines:
                 AWS_ACCESS_KEY_ID:     $AWS_ACCESS_KEY_ID
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
                 AWS_DEFAULT_REGION:    $AWS_DEFAULT_REGION
-                APPLICATION_NAME:      'data-relay-service'
+                APPLICATION_NAME:      'dr-discovery'
                 COMMAND:               'upload-only'
                 ZIP_FILE:              'application.zip'
                 VERSION_LABEL:         'dr-discovery-service-$BITBUCKET_BUILD_NUMBER'
@@ -69,6 +69,7 @@ pipelines:
         - step:
             name:                      "Deploy to Staging"
             deployment:                staging
+            trigger:                   manual
             script:
             - echo "Deploying to Staging!"
             - pipe:                    atlassian/aws-elasticbeanstalk-deploy:0.2.3
@@ -76,7 +77,7 @@ pipelines:
                 AWS_ACCESS_KEY_ID:     $AWS_ACCESS_KEY_ID
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
                 AWS_DEFAULT_REGION:    $AWS_DEFAULT_REGION
-                APPLICATION_NAME:      'data-relay-service'
+                APPLICATION_NAME:      'dr-discovery'
                 COMMAND:               'deploy-only'
                 VERSION_LABEL:         'dr-discovery-service-$BITBUCKET_BUILD_NUMBER'
                 ENVIRONMENT_NAME:      'dr-discovery-service-staging'
@@ -92,7 +93,7 @@ pipelines:
                 AWS_ACCESS_KEY_ID:     $AWS_ACCESS_KEY_ID
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
                 AWS_DEFAULT_REGION:    $AWS_DEFAULT_REGION
-                APPLICATION_NAME:      'data-relay-service'
+                APPLICATION_NAME:      'dr-discovery'
                 COMMAND:               'deploy-only'
                 VERSION_LABEL:         'dr-discovery-service-$BITBUCKET_BUILD_NUMBER'
                 ENVIRONMENT_NAME:      'dr-discovery-service-production'

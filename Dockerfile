@@ -1,7 +1,7 @@
 FROM alpine:3.9
 RUN apk update && apk add --no-cache ca-certificates
 RUN mkdir /app
-ADD . /app
+COPY . /app
 WORKDIR /app
 EXPOSE 7060
-ENTRYPOINT [ "/app/cmd/dr-discovery-service/dr-discovery-service", "-prod" ]
+ENTRYPOINT [ "/app/cmd/dr-discovery-service/dr-discovery-service" ]
