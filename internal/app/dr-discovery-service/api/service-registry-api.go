@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Register with the service registry godoc
+// RegisterServiceAction with the service registry godoc
 // @Summary Registers a services with the service registry
 // @Description Registers a services with the service registry
 // @Accept  json

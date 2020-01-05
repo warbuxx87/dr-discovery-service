@@ -18,7 +18,8 @@ type Configuration struct {
 
 	CheckInTimeout int
 	// 0 = Info, 1 = Debug
-	LogLevel int
+	LogLevel             int
+	HealthCheckFrequency int
 }
 
 type ActionResult struct {
@@ -69,12 +70,13 @@ func generateDefaultConfig(filename string) error {
 
 func defaultConfig() *Configuration {
 	return &Configuration{
-		ListenIp:       "127.0.0.1",
-		ListenPort:     7020,
-		SentryUrl:      "",
-		RegisterKey:    "registerme",
-		CheckInTimeout: 30,
-		LogLevel:       1,
+		ListenIp:             "127.0.0.1",
+		ListenPort:           7020,
+		SentryUrl:            "",
+		RegisterKey:          "registerme",
+		CheckInTimeout:       30,
+		LogLevel:             1,
+		HealthCheckFrequency: 0,
 	}
 }
 

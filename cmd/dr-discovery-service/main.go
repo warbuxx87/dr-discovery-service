@@ -58,8 +58,13 @@ func init() {
 // @license.name Proprietary
 // @license.url
 
-// @host 127.0.0.1:7060
+// @securityDefinitions.apikey ApiKeyAuth
+// @in header
+// @name Authorization
+
+// @host 127.0.0.1:7020
 // @BasePath /
+
 func main() {
 
 	util.ShowBanner()
@@ -111,10 +116,17 @@ func main() {
 	// Create the data context
 	dataContext := util.DataContext{}
 
+	// Assign Config to Data Context
 	dataContext.Config = config
+
+	// Assign Database to dataContext
 	dataContext.Database = databaseConnection
 
+	// Assign Errors to dataContext
+	dataContext.Errors = &util.ErrorsStruct{}
+
 	// createTestService(databaseConnection)
+
 	// The service update function will remove services after (30) seconds of no checkin.
 	go util.ServiceUpdateHeartbeatCheck(&dataContext, config.CheckInTimeout)
 
@@ -132,10 +144,12 @@ func main() {
 	e.Static("/static", "assets")
 
 	e.Use(session.Middleware(sessions.NewCookieStore([]byte(uuid.NewV4().String()))))
+
 	e.Use(middleware.Logger())
 
 	e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
 		AllowOrigins:     []string{"*"},
+		AllowHeaders:     []string{"authorization", "Content-Type"},
 		AllowCredentials: true,
 		AllowMethods:     []string{echo.OPTIONS, echo.GET, echo.POST},
 	}))
@@ -164,6 +178,10 @@ func main() {
 	e.POST("/v1/action/unregister_service", api.UnRegisterServiceAction)
 	e.GET("/v1/action/retrieve_services", api.RetrieveAllServicesAction)
 	e.POST("/v1/action/service_check_in", api.ServiceCheckinAction)
+
+	// Health
+	go api.ContinuousHealthCheck(&dataContext)
+	e.GET("/v1/health", api.HealthCheckAction)
 
 	e.Logger.Fatal(e.Start(config.ListenIp + ":" + strconv.Itoa(config.ListenPort)))
 }
