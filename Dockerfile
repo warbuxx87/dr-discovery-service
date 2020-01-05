@@ -3,5 +3,5 @@ RUN apk update && apk add --no-cache ca-certificates
 RUN mkdir /app
 COPY . /app
 WORKDIR /app
-EXPOSE 7060
+EXPOSE 7020
 ENTRYPOINT [ "/app/cmd/dr-discovery-service/dr-discovery-service", "--prod" ]

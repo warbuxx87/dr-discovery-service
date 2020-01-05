@@ -1,6 +1,6 @@
 {
   "ListenIp": "127.0.0.1",
-  "ListenPort": 7060,
+  "ListenPort": 7020,
   "SentryUrl": "https://a3dfe6261602427989d0aee3d5e0b619@sentry.io/1871583",
   "RegisterKey":"***REMOVED***",
   "JWTSecret": "***REMOVED***",

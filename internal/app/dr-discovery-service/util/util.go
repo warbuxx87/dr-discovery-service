@@ -30,8 +30,8 @@ func LoadConfigurationFile(filename string) (*Configuration, error) {
 		return nil, err
 	}
 	if _, err := os.Stat(configPath); err != nil {
-	if err := generateDefaultConfig(filename); err != nil {
-		return nil, err
+		if err := generateDefaultConfig(filename); err != nil {
+			return nil, err
 		}
 	}
 	log.Printf("Loading configuration from %s", configPath)
@@ -69,15 +69,14 @@ func generateDefaultConfig(filename string) error {
 
 func defaultConfig() *Configuration {
 	return &Configuration{
-		ListenIp:		"127.0.0.1",
-		ListenPort:		7060,
-		SentryUrl:		"",
-		RegisterKey:		"registerme",
-		CheckInTimeout:		30,
-		LogLevel:		1,
+		ListenIp:       "127.0.0.1",
+		ListenPort:     7020,
+		SentryUrl:      "",
+		RegisterKey:    "registerme",
+		CheckInTimeout: 30,
+		LogLevel:       1,
 	}
 }
-
 
 func ShowBanner() {
 
@@ -86,7 +85,7 @@ func ShowBanner() {
    /   |  / / /_____  ____ ___  (_)           / __ \/ __ \/ __ \/ ___/
   / /| | / / //_/ _ \/ __  __ \/ /  ______   / / / / /_/ / / / /\__ \
  / ___ |/ / ,< /  __/ / / / / / /  /_____/  / /_/ / _, _/ /_/ /___/ /
-/_/  |_/_/_/|_|\___/_/ /_/ /_/_/           /_____/_/ |_/_____//____/  
+/_/  |_/_/_/|_|\___/_/ /_/ /_/_/           /_____/_/ |_/_____//____/
 
 	`)
 
