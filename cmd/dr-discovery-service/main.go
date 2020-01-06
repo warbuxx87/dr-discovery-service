@@ -141,7 +141,8 @@ func main() {
 		}
 	})
 
-	e.Static("/static", "assets")
+	// sets up static files inside the assets folder to be served for front end web service
+	e.Static("/", "assets")
 
 	e.Use(session.Middleware(sessions.NewCookieStore([]byte(uuid.NewV4().String()))))
 
