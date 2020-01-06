@@ -28,21 +28,25 @@ Login Page
                     <h1 class="h4 text-gray-900 mb-4">Data Relay Discovery Service</h1>
                   </div>
                   <form action="/action/login" method="post" class="user">
-                  <img class="card-img" src="/img/logo.svg">
-                   <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-                   <label for="username" class="sr-only">Username</label>
-                   <input type="text" class="form-control" id="username" name="username" aria-describedby="username" placeholder="Username" required autofocus>
+                    <img class="card-img" src="/img/logo.svg">
+                    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
+                    <div class="form-group">
+                      <label for="username" class="sr-only">Username</label>
+                      <input type="text" class="form-control" id="username" name="username" aria-describedby="username" placeholder="Username" required autofocus>
+                    </div>
+                    <div class="form-group">
+                      <label for="password" class="sr-only">Password</label>
+                      <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                      <div class="custom-control custom-checkbox small">
+                        <input type="checkbox" value="remember-me" class="custom-control-input" id="customCheck">
+                        <label class="custom-control-label" for="customCheck">Remember Me</label>
+                      </div>
+                    </div>
 
-                   <label for="password" class="sr-only">Password</label>
-                   <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>
-
-                   <div class="checkbox mb-3">
-                     <label>
-                       <input type="checkbox" value="remember-me"> Remember me
-                     </label>
-                   </div>
-                   <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
-                   <p class="mt-5 mb-3 text-muted">&copy; 2020</p>
+                    <button class="btn btn-primary btn-user btn-block" type="submit">Sign in</button>
+                    <p class="mt-5 mb-3 text-muted">&copy; 2020</p>
                   </form>
                   <hr>
                   <div class="text-center">
@@ -60,19 +64,19 @@ Login Page
 
   </div>
 
-{{end}}
+  {{end}}
 
-{{define "scripts"}}
+  {{define "scripts"}}
 
-<!-- Bootstrap core JavaScript-->
-<script src="vendor/jquery/jquery.min.js"></script>
-<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- Bootstrap core JavaScript-->
+  <script src="lib/jquery/jquery.min.js"></script>
+  <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-<!-- Core plugin JavaScript-->
-<script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <!-- Core plugin JavaScript-->
+  <script src="lib/jquery-easing/jquery.easing.min.js"></script>
 
-<!-- Custom scripts for all pages-->
-<script src="js/sb-admin-2.min.js"></script>
+  <!-- Custom scripts for all pages-->
+  <script src="js/sb-admin-2.min.js"></script>
 
 </body>
 
