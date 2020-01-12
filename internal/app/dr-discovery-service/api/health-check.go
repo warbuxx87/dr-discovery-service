@@ -15,7 +15,6 @@ import (
 // @Description Health Check for service
 // @Accept  json
 // @Produce  json
-// @Tags Exchange
 // @Tags  Health Check
 // @Success 200 {object} responses.HealthCheckResponse ""
 // @Failure 200 {object} responses.HealthCheckResponse ""

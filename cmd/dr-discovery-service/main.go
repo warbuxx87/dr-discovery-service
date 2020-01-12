@@ -63,7 +63,7 @@ func init() {
 // @name Authorization
 
 // @host 127.0.0.1:7020
-// @BasePath /
+// @BasePath /v1
 
 func main() {
 

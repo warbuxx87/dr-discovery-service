@@ -1,9 +1,38 @@
-# Data Relay Discovery Service
-[![Documentation](https://img.shields.io/badge/documentation-yes-brightgreen.svg)](https://alkemi.atlassian.net/wiki/spaces/EI/pages/2949225/Data+Relay)
+# Alkemi - Data Relay Discovery Service
 
-> The DR ( Data Relay) only has one function. This function is to relay the trade completion information to the currently completed oracles and the VWAP index service. This is done by using either rest or WebSockets to facilitate the data transfer. The Oracles will connect to the DR’s to collect this information. DR’s will be created as a micro-service that way we can have multiple data relays available for redundancy to the oracles.
+![Version](https://img.shields.io/badge/version-0.1.0-blue.svg?cacheSeconds=2592000)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+![API](https://img.shields.io/website?down_color=red&down_message=offline&label=API&up_color=green&up_message=online&url=https%3A%2F%2Fstatus.alkemi.tech%2Fservice%2Fdata-relay-discovery-service)
+[![Documentation](https://img.shields.io/badge/documentation-yes-brightgreen.svg)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/12648485/Data+Relay+Discovery+Service)
+[![Twitter: AlkemiOfficial](https://img.shields.io/twitter/follow/AlkemiOfficial.svg?style=social)](https://twitter.com/AlkemiOfficial)
+
+---
+
+## Service Overview
+
+The Data Relay Discovery Service is a central access point that allows for the discovery of all the data relay micro-services currently operating within the Alkemi Network.
+
+- Each Data Relay Service authenticates with Data Relay Discovery Service via an initial registration and is kept alive by a heart-beat check-in function that loops every 10 seconds.
+
+- It maintains a database that keeps track of the following information for each data relay.
+
+| Key          | Description                       | Type        |
+| ------------ | --------------------------------- | ----------- |
+| UUID         | Universally Unique Identifier     | Hash Key    |
+| Access Token | JWT Authentication                | Hash Secret |
+| LastCheckin  | Timestamp                         | Date        |
+| Alias        | Friendly identifier name          | String      |
+| Active       | Is this service currently active? | Boolean     |
+
+## Latest Deployment URLS
+
+- [Data Discovery Service API](https://discovery.alkemi.tech/v1)
+- [Data Discovery Dashboard](https://discovery.alkemi.tech)
+  - User/Pass: admin/admin
+- [Service Health](http://status.alkemi.tech/service/data-relay-discovery-service)
 
 ## Requirement
+
 An application configuration file must be present in `/configs/config.json`. If this file is not present, application defaults to an auto-generated `/configs/dev.json` configuration file.
 
 ## Install
@@ -19,12 +48,13 @@ go run bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-servic
 ```
 
 ## Docker
+
 ```shell script
 # build
 docker build -t dr-discovery-service bitbucket.org/project-alkemi/dr-discovery-service/Dockerfile
 
 # run
-docker run -it -p 7060:7060 dr-discovery-service
+docker run -it -p 7020:7020 dr-discovery-service
 ```
 
 ## Run tests
@@ -34,23 +64,63 @@ go test bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-servi
 ```
 
 ## To Clean
+
 ```sh
 go clean bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
 ```
 
 ## To Generate Documentation
+
 ```sh
 swag init -g cmd/dr-discovery-service/main.go --output docs/swagger/
 ```
 
 ## Author
 
-👤 **Raynaldo Rivera**
+👤 **Alkemi**
 
-* Github: [@R4stl1n](https://github.com/R4stl1n)
+- Website: <https://alkemi.network>
+- Twitter: [@AlkemiOfficial](https://twitter.com/AlkemiOfficial)
+- Github: [@project-alkemi](https://github.com/project-alkemi)
+
+## Issues
+
+Feel free to check [issues page](https://alkemi.atlassian.net/jira/software/projects/CD/boards/4).
+
+If you come across an issue with Alkemi Protocol contracts, do a search in the [Issues](https://alkemi.atlassian.net/jira/software/projects/CD/boards/4) tab of this repo to make sure it hasn't been reported before. Follow these steps to help us prevent duplicate issues and unnecessary notifications going to the many people watching this repo:
+
+- If the issue you found has been reported and is still open, and the details match your issue, give a "thumbs up" to the relevant posts in the issue thread to signal that you have the same issue. No further action is required on your part.
+- If the issue you found has been reported and is still open, but the issue is missing some details, you can add a comment to the issue thread describing the additional details.
+- If the issue you found has been reported but has been closed, you can comment on the closed issue thread and ask to have the issue reopened because you are still experiencing the issue. Alternatively, you can open a new issue, reference the closed issue by number or link, and state that you are still experiencing the issue. Provide any additional details in your post so we can better understand the issue and how to fix it.
 
 ## 🤝 Contributing
 
-Contributions, issues and feature requests are welcome!
+Contributions, issues and feature requests are welcome! Please be sure to abide by our [Code Of Conduct](CODE_OF_CONDUCT.md)
 
-Feel free to check [issues page](https://alkemi.atlassian.net/jira/software/projects/CD/boards/4).
+## 📝 License
+
+Copyright © 2020 [Alkemi Network](https://github.com/project-alkemi).
+
+This project is [MIT](https://opensource.org/licenses/MIT) licensed.
+
+    MIT License
+
+    Copyright (c) 2020 Alkemi
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
