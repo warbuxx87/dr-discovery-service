@@ -49,11 +49,12 @@ go run bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-servic
 
 ## Docker
 
-```shell script
-# build
+
+```sh
+#### build
 docker build -t dr-discovery-service bitbucket.org/project-alkemi/dr-discovery-service/Dockerfile
 
-# run
+#### run
 docker run -it -p 7020:7020 dr-discovery-service
 ```
 
