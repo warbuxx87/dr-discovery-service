@@ -2,7 +2,7 @@
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue.svg?cacheSeconds=2592000)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![API](https://img.shields.io/website?down_color=red&down_message=offline&label=API&up_color=green&up_message=online&url=https%3A%2F%2Fstatus.alkemi.tech%2Fservice%2Fdata-relay-discovery-service)
+![API](https://img.shields.io/website?down_color=red&down_message=offline&label=API&up_color=green&up_message=online&url=https%3A%2F%2Fdiscovery.alkemi.tech)
 [![Documentation](https://img.shields.io/badge/documentation-yes-brightgreen.svg)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/12648485/Data+Relay+Discovery+Service)
 [![Twitter: AlkemiOfficial](https://img.shields.io/twitter/follow/AlkemiOfficial.svg?style=social)](https://twitter.com/AlkemiOfficial)
 
@@ -37,44 +37,31 @@ An application configuration file must be present in `/configs/config.json`. If 
 
 ## Install
 
-```sh
-go build bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
-```
+    go build bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
 
 ## Usage
 
-```sh
-go run bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
-```
+    go run bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
 
 ## Docker
 
+    # build
+    docker build -t dr-discovery-service bitbucket.org/project-alkemi/dr-discovery-service/Dockerfile
 
-```sh
-#### build
-docker build -t dr-discovery-service bitbucket.org/project-alkemi/dr-discovery-service/Dockerfile
-
-#### run
-docker run -it -p 7020:7020 dr-discovery-service
-```
+    #run
+    docker run -it -p 7020:7020 dr-discovery-service
 
 ## Run tests
 
-```sh
-go test bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
-```
+    go test bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
 
 ## To Clean
 
-```sh
-go clean bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
-```
+    go clean bitbucket.org/project-alkemi/dr-discovery-service/cmd/dr-discovery-service
 
-## To Generate Documentation
+## To Generate API Documentation
 
-```sh
-swag init -g cmd/dr-discovery-service/main.go --output docs/swagger/
-```
+    swag init -g cmd/dr-discovery-service/main.go --output docs/swagger/
 
 ## Author
 
