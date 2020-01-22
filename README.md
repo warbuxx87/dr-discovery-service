@@ -1,9 +1,7 @@
 # Alkemi | Data Relay Discovery Service
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue.svg?cacheSeconds=2592000)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![API](https://img.shields.io/website?down_color=red&down_message=offline&label=API&up_color=green&up_message=online&url=https%3A%2F%2Fdiscovery.alkemi.tech)
-[![Documentation](https://img.shields.io/badge/documentation-yes-brightgreen.svg)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/12648485/Data+Relay+Discovery+Service)
+![GitHub package.json version](https://img.shields.io/github/package-json/v/project-alkemi/alkemi-protocol) [![Built with Angular](https://img.shields.io/badge/go-12.9-skyblue?style=flat&logo=go)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/42139840/Switchboard) [![Read the Docs](https://img.shields.io/badge/docs-yes-brightgreen.svg?logo=confluence)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/12648485/Data+Relay+Discovery+Service) [![The MIT License](https://img.shields.io/badge/license-MIT-orange.svg?style=flat-square&logo=read-the-docs)](http://opensource.org/licenses/MIT)
+
 [![Twitter: AlkemiOfficial](https://img.shields.io/twitter/follow/AlkemiOfficial.svg?style=social)](https://twitter.com/AlkemiOfficial)
 
 ---
