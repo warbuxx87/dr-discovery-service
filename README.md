@@ -1,6 +1,6 @@
 # Alkemi | Data Relay Discovery Service
 
-![GitHub package.json version](https://img.shields.io/github/package-json/v/project-alkemi/alkemi-protocol) [![Built with Angular](https://img.shields.io/badge/go-12.9-skyblue?style=flat&logo=go)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/42139840/Switchboard) [![Read the Docs](https://img.shields.io/badge/docs-yes-brightgreen.svg?logo=confluence)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/12648485/Data+Relay+Discovery+Service) [![The MIT License](https://img.shields.io/badge/license-MIT-orange.svg?style=flat-square&logo=read-the-docs)](http://opensource.org/licenses/MIT) [![Twitter: AlkemiOfficial](https://img.shields.io/twitter/follow/AlkemiOfficial.svg?style=social)](https://twitter.com/AlkemiOfficial)
+![GitHub package.json version](https://img.shields.io/github/package-json/v/project-alkemi/alkemi-protocol) [![Built with Go](https://img.shields.io/badge/go-12.9-skyblue?style=flat&logo=go)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/42139840/Switchboard) [![Read the Docs](https://img.shields.io/badge/docs-yes-brightgreen.svg?logo=confluence)](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/12648485/Data+Relay+Discovery+Service) [![The MIT License](https://img.shields.io/badge/license-MIT-orange.svg?style=flat-square&logo=read-the-docs)](http://opensource.org/licenses/MIT)
 
 ---
 
