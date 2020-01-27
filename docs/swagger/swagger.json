@@ -1,7 +1,7 @@
 {
     "swagger": "2.0",
     "info": {
-        "description": "This service provides and facilitates the service discovery",
+        "description": "This service provides and facilitates the data service discovery",
         "title": "Alkemi - Data Relay Discovery Service",
         "contact": {
             "name": "Alkemi",
@@ -13,8 +13,8 @@
         },
         "version": "1.0"
     },
-    "host": "127.0.0.1:7060",
-    "basePath": "/",
+    "host": "127.0.0.1:7020",
+    "basePath": "/v1",
     "paths": {
         "/v1/action/register_service": {
             "post": {
@@ -36,7 +36,6 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "object",
                             "$ref": "#/definitions/forms.ServiceRegisterForm"
                         }
                     }
@@ -94,7 +93,6 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "object",
                             "$ref": "#/definitions/forms.ServiceCheckInForm"
                         }
                     }
@@ -129,7 +127,6 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "object",
                             "$ref": "#/definitions/forms.ServiceUnRegisterForm"
                         }
                     }
@@ -139,6 +136,29 @@
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/responses.ServiceRegistrationResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/health": {
+            "get": {
+                "description": "Health Check for service",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Health Check"
+                ],
+                "summary": "Validates that service is up and running",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/responses.HealthCheckResponse"
                         }
                     }
                 }
@@ -219,6 +239,29 @@
                 }
             }
         },
+        "responses.HealthCheckResponse": {
+            "type": "object",
+            "properties": {
+                "authenticationErrors": {
+                    "type": "integer"
+                },
+                "checkinAmount": {
+                    "type": "integer"
+                },
+                "currentlyHealthy": {
+                    "type": "boolean"
+                },
+                "databaseConnectionErrors": {
+                    "type": "integer"
+                },
+                "serverLoad": {
+                    "type": "integer"
+                },
+                "servicesRegistered": {
+                    "type": "integer"
+                }
+            }
+        },
         "responses.ServiceRegistrationResponse": {
             "type": "object",
             "properties": {
@@ -246,6 +289,13 @@
                     "type": "boolean"
                 }
             }
+        }
+    },
+    "securityDefinitions": {
+        "ApiKeyAuth": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
         }
     }
 }

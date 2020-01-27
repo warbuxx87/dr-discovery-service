@@ -1,4 +1,4 @@
-basePath: /
+basePath: /v1
 definitions:
   forms.ServiceCheckInForm:
     properties:
@@ -47,6 +47,21 @@ definitions:
       success:
         type: boolean
     type: object
+  responses.HealthCheckResponse:
+    properties:
+      authenticationErrors:
+        type: integer
+      checkinAmount:
+        type: integer
+      currentlyHealthy:
+        type: boolean
+      databaseConnectionErrors:
+        type: integer
+      serverLoad:
+        type: integer
+      servicesRegistered:
+        type: integer
+    type: object
   responses.ServiceRegistrationResponse:
     properties:
       error_message:
@@ -65,13 +80,13 @@ definitions:
       success:
         type: boolean
     type: object
-host: 127.0.0.1:7060
+host: 127.0.0.1:7020
 info:
   contact:
     email: dev@alkemi.ai
     name: Alkemi
     url: https://alkemi.network
-  description: This service provides and facilitates the service discovery
+  description: This service provides and facilitates the data service discovery
   license:
     name: Proprietary
   title: Alkemi - Data Relay Discovery Service
@@ -89,7 +104,6 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/forms.ServiceRegisterForm'
-          type: object
       produces:
       - application/json
       responses:
@@ -127,7 +141,6 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/forms.ServiceCheckInForm'
-          type: object
       produces:
       - application/json
       responses:
@@ -150,7 +163,6 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/forms.ServiceUnRegisterForm'
-          type: object
       produces:
       - application/json
       responses:
@@ -161,4 +173,24 @@ paths:
       summary: Removes a service from the service registry
       tags:
       - Public
+  /v1/health:
+    get:
+      consumes:
+      - application/json
+      description: Health Check for service
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.HealthCheckResponse'
+      summary: Validates that service is up and running
+      tags:
+      - Health Check
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
 swagger: "2.0"
